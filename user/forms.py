@@ -30,3 +30,11 @@ class UserRegisterForm(forms.Form):
         if password1 and password2 and password1 != password2 :
             raise ValidationError("invalid password!")
         return cd
+
+
+class UserLoginForm(forms.Form):
+    username= forms.CharField()
+    password= forms.CharField()
+
+
+    
