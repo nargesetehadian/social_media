@@ -33,7 +33,7 @@ class LoginUser(View):
         form= self.login_form(request.POST)
         if form.is_valid():
             cd= form.cleaned_data
-            user= authenticate(request , cd['username'] , cd["password"])
+            user= authenticate(request , username=cd['username'] , password= cd["password"])
             if user is not None:
                 login(request,user)
                 messages.success(request , "welcome")
