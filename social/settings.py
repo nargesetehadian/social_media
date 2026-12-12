@@ -127,3 +127,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+AUTHENTACATION_BACKEND= [
+    'user.authenticate.EmailBackend'
+]

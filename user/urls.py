@@ -6,5 +6,6 @@ app_name= "user"
 
 urlpatterns= [
     path('register/' , views.RegisterUser.as_view() , name='user_register'),
-    path('login/' , views.LoginUser.as_view() , name= "user_login")
+    path('login/' , views.LoginUser.as_view() , name= "user_login"),
+    path('logout/' , views.LogoutUser.as_view() , name="user_logout")
 ]

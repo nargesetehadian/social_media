@@ -3,11 +3,18 @@ from django.views import View
 from .forms import UserRegisterForm , UserLoginForm
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.contrib.auth import authenticate , login
+from django.contrib.auth import authenticate , login , logout
+from django.contrib.auth.mixins import LoginRequiredMixin
 # Create your views here.
 class RegisterUser(View) :
     template_name= 'user/user.html'
     form_name= UserRegisterForm
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect("core:home")
+        return super().dispatch(request, *args, **kwargs)
+    
     def get (self , request):
         form= self.form_name()
         return render(request , self.template_name , {'form':form})
@@ -25,6 +32,11 @@ class LoginUser(View):
     login_form= UserLoginForm
     template_path= "user/login.html"
 
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect("core:home")
+        return super().dispatch(request, *args, **kwargs)
+
     def get(self ,  request):
         form= self.login_form()
         return render (request , self.template_path , {"form":form})
@@ -39,4 +51,9 @@ class LoginUser(View):
                 messages.success(request , "welcome")
             messages.error(request , "username or password is wrong")
         return render(request , self.template_path , {"form":form})
-            
+
+class LogoutUser(LoginRequiredMixin , View):
+    login_url= "/account/login/"
+    def get(self , request):
+        logout(request)
+        messages.success(request , "you logged out successfully")
