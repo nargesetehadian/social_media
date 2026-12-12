@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate , login , logout
 from django.contrib.auth.mixins import LoginRequiredMixin
+from core.models import Post
 # Create your views here.
 class RegisterUser(View) :
     template_name= 'user/user.html'
@@ -62,4 +63,5 @@ class LogoutUser(LoginRequiredMixin , View):
 class UserProfile(View):
     def get(self , request , user_id):
         user= User.objects.get(id= user_id)
-        return render (request , 'user/profile.html' , {"user":user})
+        posts= Post.objects.filter(user=user)
+        return render (request , 'user/profile.html' , {"user":user  , "posts":posts})
