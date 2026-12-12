@@ -60,7 +60,6 @@ class LogoutUser(LoginRequiredMixin , View):
         return redirect('core:home')
 
 class UserProfile(View):
-
     def get(self , request , user_id):
         user= User.objects.get(id= user_id)
         return render (request , 'user/profile.html' , {"user":user})

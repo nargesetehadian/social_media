@@ -2,4 +2,12 @@
 
 {% block content %}
 <h1> hi! </h1>
+<div class="card">
+    {% for post in posts %}
+
+    <a href="" , class="class-body">{{post.body | truncatewords:8}}</a>
+
+    {% endfor %}
+
+</div>
 {% endblock %}
