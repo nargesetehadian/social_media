@@ -16,7 +16,7 @@ class UserRegisterForm(forms.Form):
         return email
 
     def clean_username(self):
-        username= self.cleaned_data["uaername"]
+        username= self.cleaned_data["username"]
         user= User.objects.filter(username=username).exists()
         if user:
             raise ValidationError("this username already exists...!")

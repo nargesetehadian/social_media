@@ -131,3 +131,5 @@ MAILERS = {
 AUTHENTACATION_BACKEND= [
     'user.authenticate.EmailBackend'
 ]
+
+LOGIN_URL = '/account/login/'

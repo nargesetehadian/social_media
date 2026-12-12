@@ -11,7 +11,7 @@ class RegisterUser(View) :
     form_name= UserRegisterForm
 
     def dispatch(self, request, *args, **kwargs):
-        if not request.user.is_authenticated:
+        if request.user.is_authenticated:
             return redirect("core:home")
         return super().dispatch(request, *args, **kwargs)
     
@@ -33,7 +33,7 @@ class LoginUser(View):
     template_path= "user/login.html"
 
     def dispatch(self, request, *args, **kwargs):
-        if not request.user.is_authenticated:
+        if request.user.is_authenticated:
             return redirect("core:home")
         return super().dispatch(request, *args, **kwargs)
 
@@ -57,3 +57,10 @@ class LogoutUser(LoginRequiredMixin , View):
     def get(self , request):
         logout(request)
         messages.success(request , "you logged out successfully")
+        return redirect('core:home')
+
+class UserProfile(View):
+
+    def get(self , request , user_id):
+        user= User.objects.get(id= user_id)
+        return render (request , 'user/profile.html' , {"user":user})
