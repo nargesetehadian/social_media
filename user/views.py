@@ -65,3 +65,5 @@ class UserProfile(View):
         user= User.objects.get(id= user_id)
         posts= Post.objects.filter(user=user)
         return render (request , 'user/profile.html' , {"user":user  , "posts":posts})
+
+    
