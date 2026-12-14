@@ -1,6 +1,11 @@
 from django.contrib import admin
 from core.models import Post
 
-admin.site.register(Post)
-
-# Register your models here.
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    prepopulated_fields: {
+        'slug':('body' ,)
+        }
+    
+    
+# Register your models here
