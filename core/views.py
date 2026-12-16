@@ -2,9 +2,9 @@ from django.shortcuts import render , redirect , get_object_or_404
 from django.http import HttpResponse 
 from.models import Post
 from django.views import View
-from .models import Post
+from .models import Post , Comment
 from django.contrib import messages
-from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm
+from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm , CommentReply
 from django.utils.text import slugify
 from django.urls import reverse
 from django.utils.decorators import method_decorator
@@ -20,12 +20,15 @@ class PostDetails(View):
         return super().setup(request, *args, **kwargs)
     
     form_instance= CommentCreateForm
+    reply_instance= CommentReply
 
     def get(self , request , *args , **kwargs):
         post= self.post_instance
         comments= post.Pcomment.filter(is_reply=False)
         form= self.form_instance()
-        return render (request , 'core/detail.html' , {'post':post , 'comments':comments , 'form':form})
+        reply_form=self.reply_instance()
+        return render (request , 'core/detail.html' , {'post':post , 'comments':comments ,
+                                                    'form':form , 'reply_form':reply_form})
 
     def get_absolute_url(self):
         return reverse('post_details' , kwargs={'slug':self.slug , 'id':self.id})
@@ -43,6 +46,21 @@ class PostDetails(View):
             return redirect('core:post_details' , self.post_instance.id , self.post_instance.slug)
         else:
             messages.error(request , 'invalid')
+
+class AddReply(View):
+    def post(self , request , post_id , comment_id):
+        form = CommentReply(request.POST)
+        post= Post.objects.get(id= post_id)
+        comment= Comment.objects.get(id= comment_id)
+        if form.is_valid():
+            formy= form.save(commit=False)
+            formy.user= request.user
+            formy.post= post
+            formy.reply= comment
+            formy.is_reply=True
+            formy.save()
+            messages.success(request , "reply submitted successfully")
+        return redirect('core:post_details' , post_id= post.id , post_slug= post.slug)
 
 class PostDelete(View):
     def get(self , request , post_id):

@@ -37,3 +37,8 @@ class CommentCreateForm(forms.ModelForm):
                         'placeholder': 'Write your content...'
                     })
                     }
+
+class CommentReply(forms.ModelForm):
+    class Meta:
+        model= Comment
+        fields= ('body' ,)
