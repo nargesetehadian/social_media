@@ -10,4 +10,5 @@ urlpatterns= [
     path('post/update/<int:post_id>' , views.PostUpdate.as_view() , name= "post_update"),
     path('post/create/' , views.CreatePost.as_view() , name='create_post'),
     path('post/<int:post_id>/<comment_id>/' , views.AddReply.as_view() , name='add_reply'),
+    path('like/<int:post_id>' , views.PostLike.as_view() , name="post_like")
 ]
