@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form action="" class="p-4 border rounded shadow-sm mt-4 w-50 mx-auto" method="post">
+    {%csrf_token%}
+
+    {{form}}
+
+    <button type="submit" ,  value="create" class="btn btn-info">create post</button>
+</form>
+{% endblock %}

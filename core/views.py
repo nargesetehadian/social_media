@@ -4,7 +4,7 @@ from.models import Post
 from django.views import View
 from .models import Post
 from django.contrib import messages
-from . forms import PostUpdateform ,  CreatePostForm
+from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm
 from django.utils.text import slugify
 from django.urls import reverse
 # Create your views here.
@@ -16,7 +16,8 @@ class PostDetails(View):
     def get(self , request , post_id , post_slug):
         post= Post.objects.get(id= post_id , slug= post_slug)
         comments= post.Pcomment.filter(is_reply=False)
-        return render (request , 'core/detail.html' , {'post':post , 'comments':comments})
+        form= CommentCreateForm()
+        return render (request , 'core/detail.html' , {'post':post , 'comments':comments , 'form':form})
 
     def get_absolute_url(self):
         return reverse('post_details' , kwargs={'slug':self.slug , 'id':self.id})

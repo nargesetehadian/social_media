@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h3  class="test-center"> {{ user.username }} </h3>
+    <h3  class="test-center"> {{ user.password }} </h3>
+    <a href=" url 'follow/<int:user_id>/' ">follow</a>
+    <a href=" url 'unfollow/<int:user_id>/' ">unfollow</a>
+
+    
+
+    <div class="card">
+        {% for post in posts %}
+
+        <a href="" , class="class-body">{{post.body | truncatewords:8}}</a>
+
+        {% endfor %}
+
+    </div>
+
+
+{% endblock %}

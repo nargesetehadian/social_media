@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="{% url 'core:post_delete' post.id %}">delete</a>
+<p>{{post.user.email}}{{post.updated_at | date:"Y-M"}}</p>
+    <p>{{post.body}}</p>
+
+
+{% for comment in comments %}
+    <div class="bg-white border rounded-4 shadow-sm p-4 mb-3">
+        <h4 class="fw-bold text-dark border-bottom pb-3 mb-3">{{comment.user}} | {{comment.created_at | timesince}} </h4>
+        <p class="text-secondary small lh-lg mb-3">{{comment.body}}</p>
+    </div>
+
+{% empty %}
+    <p>no comment yet...!</p>
+{% endfor %}
+
+
+{% endblock %}
