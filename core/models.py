@@ -10,3 +10,15 @@ class Post(models.Model):
 
     def __str__(self):
         return f"{self.slug} - date: {self.created_at}"
+
+
+class Comment(models.Model):
+    user= models.ForeignKey(User , on_delete= models.CASCADE , related_name= 'Ucomment')
+    post=  models.ForeignKey(Post , on_delete= models.CASCADE , related_name= 'Pcomment')
+    body= models.TextField(max_length=500)
+    created_at= models.DateTimeField(auto_now_add=True)
+    reply= models.ForeignKey('self' , on_delete= models.CASCADE , related_name= 'Rcomment')
+    is_reply= models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.user , self.post
