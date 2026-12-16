@@ -1,5 +1,5 @@
-from django.shortcuts import render , redirect
-from django.http import HttpResponse
+from django.shortcuts import render , redirect , get_object_or_404 
+from django.http import HttpResponse 
 from.models import Post
 from django.views import View
 from .models import Post
@@ -7,20 +7,42 @@ from django.contrib import messages
 from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm
 from django.utils.text import slugify
 from django.urls import reverse
-# Create your views here.
+from django.utils.decorators import method_decorator
+from django.contrib.auth.decorators import login_required
 def home(request):
     posts= Post.objects.all()
     return render(request , 'core/index.html' , {'posts':posts})
 
 class PostDetails(View):
-    def get(self , request , post_id , post_slug):
-        post= Post.objects.get(id= post_id , slug= post_slug)
+
+    def setup(self, request, *args, **kwargs):
+        self.post_instance= get_object_or_404(Post , id= kwargs['post_id'] , slug= kwargs['post_slug'])
+        return super().setup(request, *args, **kwargs)
+    
+    form_instance= CommentCreateForm
+
+    def get(self , request , *args , **kwargs):
+        post= self.post_instance
         comments= post.Pcomment.filter(is_reply=False)
-        form= CommentCreateForm()
+        form= self.form_instance()
         return render (request , 'core/detail.html' , {'post':post , 'comments':comments , 'form':form})
 
     def get_absolute_url(self):
         return reverse('post_details' , kwargs={'slug':self.slug , 'id':self.id})
+
+    @method_decorator(login_required)
+    def post(self , request , *args , **kwargs):
+        form= self.form_instance(request.POST)
+        if form.is_valid():
+            save_form= form.save(commit=False)
+            save_form.user= request.user
+            save_form.post= self.post_instance
+            save_form.save()
+
+            messages.success(request , "created your comment")
+            return redirect('core:post_details' , self.post_instance.id , self.post_instance.slug)
+        else:
+            messages.error(request , 'invalid')
 
 class PostDelete(View):
     def get(self , request , post_id):
