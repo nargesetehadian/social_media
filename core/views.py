@@ -80,7 +80,7 @@ class PostUpdate(View):
 
 
     def setup(self , request , *args, **kwargs):
-        self.post_instance= Post.objects.get(id= kwargs['post-id'])
+        self.post_instance= Post.objects.get(id= kwargs['post_id'])
         return super().setup(request , *args , **kwargs)
 
     

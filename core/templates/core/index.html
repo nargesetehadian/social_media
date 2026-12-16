@@ -1,13 +1,718 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
-<h1> hi! </h1>
-<div class="card">
-    {% for post in posts %}
 
-    <a href="" , class="class-body">{{post.body | truncatewords:8}}</a>
+<style>
+    .social-home {
+        --navy: #192b40;
+        --navy-light: #263d57;
+        --gold: #b69a67;
+        --gold-light: #eee5d3;
+        --canvas: #f7f7f4;
+        --muted: #89919b;
+        --text: #303b49;
+        background: var(--canvas);
+        color: var(--text);
+        padding: 38px 0 75px;
+        min-height: 85vh;
+    }
 
-    {% endfor %}
+    .social-container {
+        width: min(1120px, calc(100% - 36px));
+        margin: 0 auto;
+    }
+
+    /* HERO */
+
+    .hero-panel {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        gap: 35px;
+        min-height: 410px;
+        padding: clamp(30px, 6vw, 70px);
+        border-radius: 25px;
+        color: #fff;
+        background: linear-gradient(125deg, #192b40, #263d57);
+        box-shadow: 0 18px 45px rgba(25, 43, 64, .12);
+    }
+
+    .hero-panel::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        right: -100px;
+        top: -190px;
+    }
+
+    .hero-panel::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        right: -45px;
+        bottom: -190px;
+    }
+
+    .hero-content,
+    .hero-art {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #d2bd94;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 23px;
+    }
+
+    .hero-label::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    .hero-content h1 {
+        max-width: 550px;
+        font-size: clamp(34px, 4.5vw, 55px);
+        line-height: 1.2;
+        letter-spacing: -1.5px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+    .hero-content h1 span {
+        color: #c9ad79;
+    }
+
+    .hero-description {
+        max-width: 440px;
+        color: #bdc7d2;
+        font-size: 14px;
+        line-height: 2;
+        margin-bottom: 30px;
+    }
+
+    .hero-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #c0a475;
+        color: #192b40;
+        padding: 13px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 750;
+        transition: .25s ease;
+    }
+
+    .hero-button:hover {
+        background: #e0cba5;
+        color: #192b40;
+        transform: translateY(-3px);
+    }
+
+    .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #aebac7;
+        font-size: 11px;
+        margin-top: 23px;
+    }
+
+    .hero-note i {
+        color: #c4a878;
+    }
+
+    /* HERO VISUAL */
+
+    .hero-art {
+        min-height: 285px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .art-card {
+        width: min(100%, 340px);
+        min-height: 250px;
+        padding: 27px;
+        color: var(--navy);
+        background: #f5f2eb;
+        border-radius: 19px;
+        transform: rotate(2deg);
+        box-shadow: 0 22px 50px rgba(0,0,0,.2);
+    }
+
+    .art-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #9c8b6c;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        font-weight: 750;
+    }
+
+    .art-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #71836e;
+        font-size: 10px;
+    }
+
+    .art-status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #7d9a77;
+    }
+
+    .art-number {
+        font-family: Georgia, serif;
+        font-size: 83px;
+        line-height: 1.2;
+        color: #c5b28e;
+        margin-top: 17px;
+    }
+
+    .art-card h3 {
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: 500;
+        color: #26394d;
+        margin-bottom: 9px;
+    }
+
+    .art-card p {
+        font-size: 11px;
+        color: #87909a;
+        line-height: 1.8;
+        margin-bottom: 19px;
+    }
+
+    .art-bottom {
+        border-top: 1px solid #e6e1d7;
+        padding-top: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #8e969c;
+        font-size: 10px;
+    }
+
+    .art-icons {
+        display: flex;
+        gap: 12px;
+        color: #ae9467;
+        font-size: 15px;
+    }
+
+    /* INTRO STRIP */
+
+    .feature-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 30px 0 65px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #eeede7;
+        border-radius: 15px;
+    }
+
+    .feature-icon {
+        flex-shrink: 0;
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #f5f0e5;
+        color: #a48958;
+        font-size: 19px;
+    }
+
+    .feature-item h6 {
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 750;
+        margin: 0 0 5px;
+    }
+
+    .feature-item p {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0;
+    }
+
+    /* LATEST POSTS */
+
+    .posts-section {
+        scroll-margin-top: 30px;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .section-eyebrow {
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: -.5px;
+        margin: 0;
+    }
+
+    .post-count {
+        color: #9299a2;
+        background: #eeede8;
+        padding: 8px 13px;
+        border-radius: 30px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .post-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 24px;
+        background: #fff;
+        border: 1px solid #eeede8;
+        border-radius: 17px;
+        transition: .25s ease;
+    }
+
+    .post-card:hover {
+        transform: translateY(-4px);
+        border-color: #dfd1b3;
+        box-shadow: 0 12px 30px rgba(25,43,64,.055);
+    }
+
+    .post-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 21px;
+    }
+
+    .author-avatar {
+        flex-shrink: 0;
+        width: 41px;
+        height: 41px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9c8357;
+        background: #f4efe5;
+        border-radius: 50%;
+        font-size: 17px;
+    }
+
+    .author-info {
+        min-width: 0;
+    }
+
+    .author-info strong {
+        display: block;
+        max-width: 230px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #344153;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .author-info span {
+        display: block;
+        color: #9aa1a9;
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .post-date {
+        margin-left: auto;
+        color: #a2a8b0;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .post-content {
+        color: #586372;
+        font-size: 13px;
+        line-height: 2;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        margin-bottom: 22px;
+    }
+
+    .post-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid #f0efeb;
+        color: #a18b64;
+        font-size: 11px;
+    }
+
+    .post-footer span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    /* EMPTY STATE */
+
+    .empty-posts {
+        text-align: center;
+        padding: 65px 20px;
+        background: #fff;
+        border: 1px dashed #dedbd2;
+        border-radius: 18px;
+    }
+
+    .empty-posts i {
+        font-size: 36px;
+        color: #b59c70;
+        margin-bottom: 17px;
+    }
+
+    .empty-posts h4 {
+        font-size: 17px;
+        font-weight: 750;
+        color: var(--navy);
+        margin-bottom: 9px;
+    }
+
+    .empty-posts p {
+        font-size: 12px;
+        color: #959ca5;
+        margin: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+        .hero-panel {
+            grid-template-columns: 1fr;
+            padding: 35px 27px;
+            gap: 20px;
+        }
+
+        .hero-content h1 {
+            max-width: 100%;
+        }
+
+        .hero-art {
+            min-height: 260px;
+        }
+
+        .feature-strip {
+            grid-template-columns: 1fr;
+            gap: 11px;
+            margin-bottom: 48px;
+        }
+
+        .posts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .social-home {
+            padding-top: 20px;
+        }
+
+        .social-container {
+            width: calc(100% - 24px);
+        }
+
+        .hero-panel {
+            border-radius: 19px;
+            padding: 30px 21px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+        }
+
+        .hero-description {
+            font-size: 12px;
+        }
+
+        .art-card {
+            padding: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+        }
+
+        .post-card {
+            padding: 19px;
+        }
+    }
+</style>
+
+
+<div class="social-home">
+
+    <div class="social-container">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-panel">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    YOUR SOCIAL SPACE
+                </div>
+
+                <h1>
+                    Every idea deserves
+                    <span>a conversation.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A place to share your thoughts, discover new perspectives,
+                    and connect with people through meaningful conversations.
+                </p>
+
+                <a href="#latest-posts" class="hero-button">
+                    Explore conversations
+                    <i class="bi bi-arrow-down-right"></i>
+                </a>
+
+                <div class="hero-note">
+                    <i class="bi bi-stars"></i>
+                    Share ideas. Express yourself. Be part of the conversation.
+                </div>
+
+            </div>
+
+
+            <!-- Decorative Visual -->
+
+            <div class="hero-art">
+
+                <div class="art-card">
+
+                    <div class="art-top">
+                        <span>THE SOCIAL SPACE</span>
+                        <span class="art-status">OPEN COMMUNITY</span>
+                    </div>
+
+                    <div class="art-number">01</div>
+
+                    <h3>Ideas bring us together.</h3>
+
+                    <p>
+                        A thought can start a conversation.
+                        A conversation can inspire a new perspective.
+                    </p>
+
+                    <div class="art-bottom">
+                        <span>SHARE YOUR THOUGHTS</span>
+
+                        <div class="art-icons">
+                            <i class="bi bi-heart"></i>
+                            <i class="bi bi-chat-dots"></i>
+                            <i class="bi bi-send"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="feature-strip">
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <div>
+                    <h6>Share your ideas</h6>
+                    <p>Express what is on your mind.</p>
+                </div>
+            </div>
+
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+
+                <div>
+                    <h6>Show appreciation</h6>
+                    <p>React to ideas you enjoy.</p>
+                </div>
+            </div>
+
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="bi bi-chat-square-text"></i>
+                </div>
+
+                <div>
+                    <h6>Start conversations</h6>
+                    <p>Comment and reply to others.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- POSTS SECTION -->
+
+        <section class="posts-section" id="latest-posts">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-eyebrow">
+                        THE COMMUNITY
+                    </div>
+
+                    <h2>Latest conversations</h2>
+                </div>
+
+                <span class="post-count">
+                    {{ posts|length }} Posts
+                </span>
+
+            </div>
+
+
+            {% for post in posts %}
+
+                <div class="posts-grid" style="display: contents;">
+
+                    <article class="post-card">
+
+                        <div class="post-author">
+
+                            <div class="author-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div class="author-info">
+                                <strong>
+                                    {{ post.user.email|default:post.user }}
+                                </strong>
+
+                                <span>Community member</span>
+                            </div>
+
+                            <div class="post-date">
+                                {{ post.updated_at|date:"d M Y" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="post-content">
+                            {{ post.body|truncatewords:32 }}
+                        </div>
+
+
+                        <div class="post-footer">
+
+                            <span>
+                                <i class="bi bi-chat-dots"></i>
+                                Community post
+                            </span>
+
+                            <span>
+                                <i class="bi bi-arrow-up-right"></i>
+                                Shared idea
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-posts">
+
+                    <i class="bi bi-chat-square-heart"></i>
+
+                    <h4>No conversations yet</h4>
+
+                    <p>
+                        This is where your community's stories and ideas will appear.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
 
 </div>
+
 {% endblock %}

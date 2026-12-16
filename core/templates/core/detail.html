@@ -1,37 +1,321 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<a href="{% url 'core:post_delete' post.id %}">delete</a>
-<p>{{post.user.email}}{{post.updated_at | date:"Y-M"}}</p>
-    <p>{{post.body}}</p>
-<a href={% url 'core:post_like' post.id %} class="btn btn-danger btn-sm">like
-    <i class="bi bi-heart-fill"></i>
-</a>
-<form action="" method="post">
-    {% csrf_token %}
-    <h6>comments</h6>
-    {{form}}
-<button class="btn btn-info" >add comment</button>
-</form>
+<style>
+    body {
+        background: #f5f6fa;
+    }
 
-{% for comment in comments %}
-    <div class="bg-white border rounded-4 shadow-sm p-4 mb-3">
-        <h4 class="fw-bold text-dark border-bottom pb-3 mb-3">{{comment.user}} | {{comment.created_at | timesince}} </h4>
-        <p class="text-secondary small lh-lg mb-3">{{comment.body}}</p>
-        <form action= {% url 'core:add_reply' post.id  comment.id %} method="post">
-        {% csrf_token %}
-            <h6>comments</h6>
-                {{reply_form}}
-            <button class="btn btn-info" >add reply</button>
-        </form>
-        {% for reply in comment.Rcomment.all  %}
-        <p>{{reply.user}}</p>
-        <p>{{reply.body}}</p>
-        {%endfor%}
+    .post-wrapper {
+        max-width: 760px;
+        margin: 45px auto;
+        padding: 0 15px;
+    }
+
+    .post-card, .comment-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 18px;
+        box-shadow: 0 5px 25px rgba(0,0,0,.035);
+    }
+
+    .post-card {
+        padding: 28px;
+        margin-bottom: 28px;
+    }
+
+    .post-user {
+        color: #252b3b;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .post-date {
+        color: #9aa1b2;
+        font-size: 12px;
+    }
+
+    .post-body {
+        color: #41485a;
+        font-size: 16px;
+        line-height: 2;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 28px 0;
+    }
+
+    .post-actions {
+        border-top: 1px solid #f0f1f5;
+        padding-top: 18px;
+    }
+
+    .like-btn {
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-weight: 600;
+    }
+
+    .delete-link {
+        color: #e05260;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        color: #252b3b;
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .comment-card {
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+
+    .comment-user {
+        font-weight: 700;
+        color: #343b50;
+        font-size: 14px;
+    }
+
+    .comment-time {
+        font-size: 12px;
+        color: #a0a6b5;
+    }
+
+    .comment-body {
+        color: #555d70;
+        line-height: 1.9;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .reply-box {
+        background: #f8f9fc;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 15px;
+    }
+
+    .reply-item {
+        border-right: 3px solid #7775e8;
+        padding: 8px 14px;
+        margin: 12px 0;
+    }
+
+    .form-control, textarea, select {
+        border-radius: 10px !important;
+        border: 1px solid #e3e6ee !important;
+        padding: 11px !important;
+        box-shadow: none !important;
+    }
+
+    .form-control:focus, textarea:focus {
+        border-color: #7775e8 !important;
+    }
+
+    .btn-comment {
+        background: #6967d9;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+    .btn-comment:hover {
+        background: #5553c3;
+        color: white;
+    }
+
+    .empty-comments {
+        background: #fff;
+        border: 1px dashed #dfe2eb;
+        border-radius: 14px;
+        padding: 30px;
+        text-align: center;
+        color: #969daf;
+    }
+
+    @media(max-width:576px) {
+        .post-wrapper {
+            margin: 20px auto;
+        }
+
+        .post-card {
+            padding: 19px;
+        }
+
+        .comment-card {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="post-wrapper">
+
+    <!-- Post -->
+    <div class="post-card">
+
+        <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+                <div class="post-user">
+                    <i class="bi bi-person-circle me-1"></i>
+                    {{ post.user.email }}
+                </div>
+
+                <div class="post-date mt-2">
+                    <i class="bi bi-clock me-1"></i>
+                    {{ post.updated_at|date:"d M Y" }}
+                </div>
+            </div>
+
+            <a href="{% url 'core:post_delete' post.id %}"
+               class="delete-link">
+                <i class="bi bi-trash3"></i>
+                Delete
+            </a>
+
+        </div>
+
+        <div class="post-body">
+            {{ post.body }}
+        </div>
+
+        <div class="post-actions d-flex align-items-center gap-3">
+
+            <a href="{% url 'core:post_like' post.id %}"
+               class="btn btn-outline-danger btn-sm like-btn">
+                <i class="bi bi-heart-fill me-1"></i>
+                Like
+            </a>
+
+            <span class="text-muted small">
+                <i class="bi bi-chat-dots me-1"></i>
+                {{ comments.count }} Comments
+            </span>
+
+        </div>
+
     </div>
 
-{% empty %}
-    <p>no comment yet...!</p>
-{% endfor %}
+
+    <!-- Add Comment -->
+    <div class="post-card">
+
+        <h5 class="section-title">
+            <i class="bi bi-chat-square-text me-2"></i>
+            Leave a comment
+        </h5>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form }}
+
+            <button type="submit" class="btn-comment mt-3">
+                <i class="bi bi-send me-1"></i>
+                Add Comment
+            </button>
+        </form>
+
+    </div>
+
+
+    <!-- Comments -->
+    <div>
+
+        <h5 class="section-title">
+            Comments
+            <span class="badge bg-light text-dark rounded-pill">
+                {{ comments.count }}
+            </span>
+        </h5>
+
+        {% for comment in comments %}
+
+            <div class="comment-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div class="comment-user">
+                        <i class="bi bi-person-circle me-1"></i>
+                        {{ comment.user }}
+                    </div>
+
+                    <span class="comment-time">
+                        {{ comment.created_at|timesince }} ago
+                    </span>
+
+                </div>
+
+                <p class="comment-body mb-0">
+                    {{ comment.body }}
+                </p>
+
+
+                <!-- Add Reply -->
+                <div class="reply-box">
+
+                    <form action="{% url 'core:add_reply' post.id comment.id %}"
+                          method="post">
+
+                        {% csrf_token %}
+
+                        <div class="small fw-bold text-secondary mb-2">
+                            Reply to this comment
+                        </div>
+
+                        {{ reply_form }}
+
+                        <button type="submit" class="btn-comment btn-sm mt-2">
+                            <i class="bi bi-reply me-1"></i>
+                            Add Reply
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Replies -->
+                {% for reply in comment.Rcomment.all %}
+
+                    <div class="reply-item">
+
+                        <div class="comment-user">
+                            <i class="bi bi-person-circle me-1"></i>
+                            {{ reply.user }}
+                        </div>
+
+                        <p class="comment-body mb-0">
+                            {{ reply.body }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-comments">
+                <i class="bi bi-chat-square-dots fs-2 d-block mb-3"></i>
+                <h6>No comments yet!</h6>
+                <p class="small mb-0">
+                    Be the first person to leave a comment.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
 {% endblock %}

@@ -1,13 +1,216 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<form action="" class="p-4 border rounded shadow-sm mt-4 w-50 mx-auto" method="post">
-    {%csrf_token%}
-    {{form.as_p}}
+<style>
+    .edit-post-page {
+        min-height: 78vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 18px;
+        background: #f7f7f4;
+    }
 
-<button type="submit" , value="update" , class="btn btn-info">update</button>
-</form>
+    .edit-post-card {
+        width: 100%;
+        max-width: 650px;
+        padding: 38px;
+        background: #fff;
+        border: 1px solid #eeece5;
+        border-radius: 20px;
+        box-shadow: 0 12px 40px rgba(27, 38, 49, .045);
+    }
 
+    .edit-post-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .edit-post-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: #f5f1e8;
+        color: #a68a51;
+        font-size: 24px;
+    }
+
+    .edit-post-header h3 {
+        color: #202c3a;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .edit-post-header p {
+        color: #9299a3;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .edit-post-form p {
+        margin-bottom: 22px;
+    }
+
+    .edit-post-form label {
+        display: block;
+        color: #374151;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 10px;
+    }
+
+    .edit-post-form input:not([type="checkbox"]):not([type="radio"]),
+    .edit-post-form textarea,
+    .edit-post-form select {
+        display: block;
+        width: 100%;
+        background: #fafaf9;
+        border: 1px solid #e8e8e3;
+        border-radius: 11px;
+        padding: 13px 15px;
+        color: #293443;
+        font-size: 14px;
+        outline: none;
+        transition: .25s ease;
+    }
+
+    .edit-post-form textarea {
+        min-height: 170px;
+        resize: vertical;
+        line-height: 1.9;
+    }
+
+    .edit-post-form input:focus,
+    .edit-post-form textarea:focus,
+    .edit-post-form select:focus {
+        background: #fff;
+        border-color: #b49a67;
+        box-shadow: 0 0 0 3px rgba(180, 154, 103, .10);
+    }
+
+    .edit-post-form input[type="checkbox"],
+    .edit-post-form input[type="radio"] {
+        width: auto;
+        margin-right: 7px;
+        accent-color: #a68a51;
+    }
+
+    .edit-post-form .errorlist {
+        color: #d34b58;
+        font-size: 12px;
+        padding-left: 18px;
+        margin: 7px 0;
+    }
+
+    .edit-post-submit {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 20px;
+        margin-top: 28px;
+        border: 1px solid #253447;
+        border-radius: 11px;
+        background: #253447;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .edit-post-submit:hover {
+        background: #a68a51;
+        border-color: #a68a51;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(166, 138, 81, .18);
+    }
+
+    .edit-post-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        color: #a0a5ad;
+        font-size: 11px;
+        margin-top: 20px;
+    }
+
+    .edit-post-footer i {
+        color: #b49a67;
+    }
+
+    @media (max-width: 576px) {
+        .edit-post-page {
+            padding: 25px 14px;
+        }
+
+        .edit-post-card {
+            padding: 25px 19px;
+            border-radius: 16px;
+        }
+
+        .edit-post-header h3 {
+            font-size: 20px;
+        }
+    }
+</style>
+
+
+<div class="edit-post-page">
+
+    <div class="edit-post-card">
+
+        <!-- Header -->
+
+        <div class="edit-post-header">
+
+            <div class="edit-post-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <h3>Edit Your Post</h3>
+
+            <p>
+                Make changes to your post and share your updated thoughts.
+            </p>
+
+        </div>
+
+
+        <!-- Edit Form -->
+
+        <form action="" method="post" class="edit-post-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="edit-post-submit">
+                <i class="bi bi-check2-circle"></i>
+                Update Post
+            </button>
+
+        </form>
+
+
+        <div class="edit-post-footer">
+            <i class="bi bi-shield-check"></i>
+            Your changes will be saved securely.
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

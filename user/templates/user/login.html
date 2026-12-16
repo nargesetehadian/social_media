@@ -1,13 +1,376 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
- 
-<h1>login form</h1>
-<form action="" , method="post" >
-    {% csrf_token %}
 
-    {{ form }}
-    
-    <button type="submit" , value="register" , class="btn btn-primary"></button>
-</form>
+<style>
+    .login-page {
+        min-height: 82vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 18px;
+        background: #f7f7f4;
+    }
+
+    .login-container {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        width: 100%;
+        max-width: 900px;
+        min-height: 490px;
+        background: #fff;
+        border: 1px solid #eeece5;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(27, 38, 49, .06);
+    }
+
+    /* LEFT PANEL */
+
+    .login-intro {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        padding: 42px 35px;
+        background: linear-gradient(145deg, #192b40, #2b4058);
+        color: #fff;
+    }
+
+    .login-intro::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        top: -110px;
+        right: -120px;
+    }
+
+    .login-intro::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        bottom: -100px;
+        left: -100px;
+    }
+
+    .intro-content,
+    .intro-footer,
+    .intro-brand {
+        position: relative;
+        z-index: 1;
+    }
+
+    .intro-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #d5bd90;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .intro-brand i {
+        font-size: 21px;
+    }
+
+    .intro-content {
+        margin: 55px 0;
+    }
+
+    .intro-content .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #c9ad79;
+        font-weight: 750;
+        margin-bottom: 18px;
+    }
+
+    .intro-content h2 {
+        font-size: 34px;
+        line-height: 1.35;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .intro-content h2 span {
+        color: #c9ad79;
+    }
+
+    .intro-content p {
+        font-size: 12px;
+        line-height: 2.1;
+        color: #c0cbd6;
+        max-width: 310px;
+        margin: 0;
+    }
+
+    .intro-footer {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #aebac7;
+        font-size: 11px;
+    }
+
+    .intro-footer i {
+        color: #c9ad79;
+    }
+
+    /* RIGHT PANEL */
+
+    .login-form-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px;
+    }
+
+    .login-heading {
+        margin-bottom: 32px;
+    }
+
+    .login-heading h3 {
+        color: #202c3a;
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .login-heading p {
+        color: #9299a3;
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .login-form p {
+        margin-bottom: 22px;
+    }
+
+    .login-form label {
+        display: block;
+        color: #374151;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .login-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .login-form select {
+        width: 100%;
+        display: block;
+        padding: 13px 15px;
+        border: 1px solid #e8e8e3;
+        border-radius: 10px;
+        background: #fafaf9;
+        color: #293443;
+        font-size: 13px;
+        outline: none;
+        transition: .25s ease;
+    }
+
+    .login-form input:focus,
+    .login-form select:focus {
+        background: #fff;
+        border-color: #b49a67;
+        box-shadow: 0 0 0 3px rgba(180, 154, 103, .10);
+    }
+
+    .login-form .errorlist {
+        color: #d34b58;
+        font-size: 11px;
+        list-style: none;
+        padding: 0;
+        margin: 7px 0;
+    }
+
+    .login-form .helptext {
+        display: block;
+        color: #9299a3;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .login-form input[type="checkbox"] {
+        accent-color: #a68a51;
+    }
+
+    .login-submit {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #253447;
+        border-radius: 10px;
+        background: #253447;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .25s ease;
+        margin-top: 27px;
+    }
+
+    .login-submit:hover {
+        background: #a68a51;
+        border-color: #a68a51;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(166, 138, 81, .18);
+    }
+
+    .login-security {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        color: #a0a5ad;
+        font-size: 10px;
+        margin-top: 24px;
+    }
+
+    .login-security i {
+        color: #a68a51;
+    }
+
+    @media (max-width: 700px) {
+        .login-page {
+            padding: 25px 14px;
+        }
+
+        .login-container {
+            grid-template-columns: 1fr;
+            max-width: 480px;
+        }
+
+        .login-intro {
+            min-height: 190px;
+            padding: 25px;
+        }
+
+        .intro-content {
+            margin: 25px 0;
+        }
+
+        .intro-content h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .intro-content p {
+            font-size: 11px;
+        }
+
+        .intro-footer {
+            display: none;
+        }
+
+        .login-form-section {
+            padding: 32px 25px;
+        }
+
+        .login-heading h3 {
+            font-size: 23px;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .login-form-section {
+            padding: 27px 19px;
+        }
+    }
+</style>
+
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- INTRO PANEL -->
+
+        <div class="login-intro">
+
+            <div class="intro-brand">
+                <i class="bi bi-layers"></i>
+                SOCIAL SPACE
+            </div>
+
+            <div class="intro-content">
+
+                <div class="eyebrow">
+                    YOUR COMMUNITY AWAITS
+                </div>
+
+                <h2>
+                    Good to see<br>
+                    you <span>again.</span>
+                </h2>
+
+                <p>
+                    Continue sharing your ideas, discovering new perspectives
+                    and connecting through meaningful conversations.
+                </p>
+
+            </div>
+
+            <div class="intro-footer">
+                <i class="bi bi-stars"></i>
+                Every idea deserves a conversation.
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="login-form-section">
+
+            <div class="login-heading">
+
+                <h3>Welcome Back</h3>
+
+                <p>
+                    Enter your credentials to access your account.
+                </p>
+
+            </div>
+
+
+            <form action="" method="post" class="login-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="login-submit">
+                    Sign In
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <div class="login-security">
+                <i class="bi bi-shield-lock"></i>
+                Your account and information are protected.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
