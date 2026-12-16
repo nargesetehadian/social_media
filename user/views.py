@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate , login , logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from core.models import Post
+from . models import relation
 # Create your views here.
 class RegisterUser(View) :
     template_name= 'user/user.html'
@@ -66,4 +67,32 @@ class UserProfile(View):
         posts= Post.objects.filter(user=user)
         return render (request , 'user/profile.html' , {"user":user  , "posts":posts})
 
+
+class FollowUser(View):
+
+    def setup(self, request, *args, **kwargs):
+        self.user= User.objects.get(id= kwargs['user_id'])
+        self.relations= relation.objects.filter(from_user= request.user , to_user= self.user).exists()
+
+        return super().setup(request, *args, **kwargs)
     
+    def get(self , request , user_id):
+        if self.relations:
+            messages.error(request , "this relation already exists!")
+        else:
+            relation(from_user= request.user , to_user= self.user). save()
+            messages.success(request , f"you follow {self.user.name}" , "success")
+
+class UnfollowUser(View):
+
+    def setup(self , request , *args , **kwargs):
+        self.user= User.objects.get(id= kwargs['user_id'])
+        self.relations= relation.objects.filter(from_user= request.user , to_user= self.user)
+        return super().setup(request , *args , **kwargs)
+    
+    def get(self , request , user_id):
+        if self.relations.exists():
+            relation.delete()
+            messages.success(request , f"you unfollow {self.user}" , "success")
+        else:
+            messages.error(request , f"you did not followed {self.user}")
