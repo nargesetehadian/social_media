@@ -22,3 +22,11 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"{self.user} | {self.post}"
+
+
+class Vote(models.Model):
+    user= models.ForeignKey(User , on_delete= models.CASCADE , related_name='uvote')
+    post= models.ForeignKey(Post , on_delete= models.Case , related_name='pvote')
+
+    def __str__(self):
+        return f"{self.user.name} liked {self.post.slug}"
