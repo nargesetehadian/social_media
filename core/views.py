@@ -15,7 +15,8 @@ def home(request):
 class PostDetails(View):
     def get(self , request , post_id , post_slug):
         post= Post.objects.get(id= post_id , slug= post_slug)
-        return render (request , 'core/detail.html' , {'post':post})
+        comments= Post.Pcomment.filter(is_reply=False)
+        return render (request , 'core/detail.html' , {'post':post , 'comments':comments})
 
     def get_absolute_url(self):
         return reverse('post_details' , kwargs={'slug':self.slug , 'id':self.id})
