@@ -21,4 +21,4 @@ class Comment(models.Model):
     is_reply= models.BooleanField(default=False)
 
     def __str__(self):
-        return self.user , self.post
+        return f"{self.user} | {self.post}"
