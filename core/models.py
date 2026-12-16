@@ -17,7 +17,7 @@ class Comment(models.Model):
     post=  models.ForeignKey(Post , on_delete= models.CASCADE , related_name= 'Pcomment')
     body= models.TextField(max_length=500)
     created_at= models.DateTimeField(auto_now_add=True)
-    reply= models.ForeignKey('self' , on_delete= models.CASCADE , related_name= 'Rcomment')
+    reply= models.ForeignKey('self' , on_delete= models.CASCADE , related_name= 'Rcomment' , blank=True , null=True)
     is_reply= models.BooleanField(default=False)
 
     def __str__(self):
