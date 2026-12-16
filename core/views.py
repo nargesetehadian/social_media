@@ -2,7 +2,7 @@ from django.shortcuts import render , redirect , get_object_or_404
 from django.http import HttpResponse 
 from.models import Post
 from django.views import View
-from .models import Post , Comment
+from .models import Post , Comment , Vote
 from django.contrib import messages
 from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm , CommentReply
 from django.utils.text import slugify
@@ -122,4 +122,13 @@ class CreatePost(View):
             messages.error(request , "invalid")
 
 class PostLike(View):
-    def get
+    def get(self , request , post_id):
+        post= get_object_or_404(Post , id=post_id)
+        like= Vote.objects.filter(post= post , user= request.user).exists()
+        if like:
+            messages.error(request , "you already liked this post.")
+        else:
+            Vote.objects.create(post=post , user=request.user)
+            messages.error(request , "you like this post successfully")
+        return redirect("core:post_details" , post.id , post.slug)
+
