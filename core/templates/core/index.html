@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -14,8 +13,8 @@
         --text: #303b49;
         background: var(--canvas);
         color: var(--text);
-        padding: 38px 0 75px;
         min-height: 85vh;
+        padding: 38px 0 75px;
     }
 
     .social-container {
@@ -23,41 +22,41 @@
         margin: 0 auto;
     }
 
-    /* HERO */
-
+    /* HERO SECTION */
     .hero-panel {
         position: relative;
-        overflow: hidden;
         display: grid;
         grid-template-columns: 1.15fr .85fr;
         align-items: center;
         gap: 35px;
         min-height: 410px;
         padding: clamp(30px, 6vw, 70px);
+        overflow: hidden;
         border-radius: 25px;
         color: #fff;
-        background: linear-gradient(125deg, #192b40, #263d57);
+        background: linear-gradient(125deg, var(--navy), var(--navy-light));
         box-shadow: 0 18px 45px rgba(25, 43, 64, .12);
     }
 
-    .hero-panel::before {
+    .hero-panel::before,
+    .hero-panel::after {
         content: "";
         position: absolute;
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .hero-panel::before {
         width: 420px;
         height: 420px;
-        border: 1px solid rgba(255,255,255,.07);
-        border-radius: 50%;
         right: -100px;
         top: -190px;
     }
 
     .hero-panel::after {
-        content: "";
-        position: absolute;
         width: 320px;
         height: 320px;
-        border: 1px solid rgba(255,255,255,.07);
-        border-radius: 50%;
         right: -45px;
         bottom: -190px;
     }
@@ -72,12 +71,12 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
+        margin-bottom: 23px;
         color: #d2bd94;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 2px;
         text-transform: uppercase;
-        margin-bottom: 23px;
     }
 
     .hero-label::before {
@@ -89,12 +88,12 @@
 
     .hero-content h1 {
         max-width: 550px;
-        font-size: clamp(34px, 4.5vw, 55px);
-        line-height: 1.2;
-        letter-spacing: -1.5px;
-        font-weight: 800;
         margin-bottom: 20px;
         color: #fff;
+        font-size: clamp(34px, 4.5vw, 55px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -1.5px;
     }
 
     .hero-content h1 span {
@@ -103,73 +102,76 @@
 
     .hero-description {
         max-width: 440px;
+        margin-bottom: 30px;
         color: #bdc7d2;
         font-size: 14px;
         line-height: 2;
-        margin-bottom: 30px;
     }
 
     .hero-button {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        background: #c0a475;
-        color: #192b40;
         padding: 13px 22px;
         border-radius: 10px;
-        text-decoration: none;
+        background: #c0a475;
+        color: var(--navy);
         font-size: 13px;
         font-weight: 750;
+        text-decoration: none;
         transition: .25s ease;
     }
 
     .hero-button:hover {
-        background: #e0cba5;
-        color: #192b40;
         transform: translateY(-3px);
+        background: #e0cba5;
+        color: var(--navy);
     }
 
     .hero-note {
         display: flex;
         align-items: center;
         gap: 9px;
+        margin-top: 23px;
         color: #aebac7;
         font-size: 11px;
-        margin-top: 23px;
     }
 
     .hero-note i {
         color: #c4a878;
     }
 
-    /* HERO VISUAL */
-
+    /* DECORATIVE HERO CARD */
     .hero-art {
-        min-height: 285px;
         display: flex;
         align-items: center;
         justify-content: center;
+        min-height: 285px;
     }
 
     .art-card {
         width: min(100%, 340px);
         min-height: 250px;
         padding: 27px;
-        color: var(--navy);
-        background: #f5f2eb;
         border-radius: 19px;
+        background: #f5f2eb;
+        color: var(--navy);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, .2);
         transform: rotate(2deg);
-        box-shadow: 0 22px 50px rgba(0,0,0,.2);
     }
 
-    .art-top {
+    .art-top,
+    .art-bottom {
         display: flex;
         align-items: center;
         justify-content: space-between;
+    }
+
+    .art-top {
         color: #9c8b6c;
         font-size: 10px;
-        letter-spacing: 1.5px;
         font-weight: 750;
+        letter-spacing: 1.5px;
     }
 
     .art-status {
@@ -189,34 +191,31 @@
     }
 
     .art-number {
+        margin-top: 17px;
+        color: #c5b28e;
         font-family: Georgia, serif;
         font-size: 83px;
         line-height: 1.2;
-        color: #c5b28e;
-        margin-top: 17px;
     }
 
     .art-card h3 {
+        margin-bottom: 9px;
+        color: #26394d;
         font-family: Georgia, serif;
         font-size: 25px;
         font-weight: 500;
-        color: #26394d;
-        margin-bottom: 9px;
     }
 
     .art-card p {
-        font-size: 11px;
-        color: #87909a;
-        line-height: 1.8;
         margin-bottom: 19px;
+        color: #87909a;
+        font-size: 11px;
+        line-height: 1.8;
     }
 
     .art-bottom {
-        border-top: 1px solid #e6e1d7;
         padding-top: 13px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        border-top: 1px solid #e6e1d7;
         color: #8e969c;
         font-size: 10px;
     }
@@ -228,13 +227,12 @@
         font-size: 15px;
     }
 
-    /* INTRO STRIP */
-
+    /* FEATURES */
     .feature-strip {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
-        margin: 30px 0 65px;
+        margin: 30px 0 45px;
     }
 
     .feature-item {
@@ -242,18 +240,18 @@
         align-items: center;
         gap: 15px;
         padding: 20px;
-        background: #fff;
         border: 1px solid #eeede7;
         border-radius: 15px;
+        background: #fff;
     }
 
     .feature-icon {
-        flex-shrink: 0;
-        width: 43px;
-        height: 43px;
         display: flex;
+        flex-shrink: 0;
         align-items: center;
         justify-content: center;
+        width: 43px;
+        height: 43px;
         border-radius: 12px;
         background: #f5f0e5;
         color: #a48958;
@@ -261,20 +259,135 @@
     }
 
     .feature-item h6 {
+        margin: 0 0 5px;
         color: var(--navy);
         font-size: 13px;
         font-weight: 750;
-        margin: 0 0 5px;
     }
 
     .feature-item p {
-        font-size: 11px;
-        color: var(--muted);
         margin: 0;
+        color: var(--muted);
+        font-size: 11px;
     }
 
-    /* LATEST POSTS */
+    /* SEARCH SECTION */
+    .search-section {
+        margin: 0 0 65px;
+    }
 
+    .search-panel {
+        padding: 30px;
+        border: 1px solid #eeece5;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(25, 43, 64, .035);
+    }
+
+    .search-heading {
+        margin-bottom: 23px;
+        text-align: center;
+    }
+
+    .section-eyebrow {
+        margin-bottom: 10px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .search-heading h3 {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .search-heading p {
+        margin: 0;
+        color: #9299a3;
+        font-size: 12px;
+    }
+
+    .search-form {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .search-field {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .search-field input,
+    .search-field select {
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        padding: 12px 17px;
+        border: 1px solid #e9e7e0;
+        border-radius: 11px;
+        outline: none;
+        background: #fafaf8;
+        color: #303b49;
+        font-size: 13px;
+        transition: .25s ease;
+    }
+
+    .search-field input:focus,
+    .search-field select:focus {
+        border-color: var(--gold);
+        outline: none;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(182, 154, 103, .10);
+    }
+
+    .search-field input::placeholder {
+        color: #a4a9b0;
+    }
+
+    .search-button {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 50px;
+        padding: 12px 23px;
+        border: none;
+        border-radius: 11px;
+        background: var(--navy);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 750;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .search-button:hover {
+        transform: translateY(-2px);
+        background: var(--gold);
+    }
+
+    .search-errors {
+        margin-top: 7px;
+        color: #d34b58;
+        font-size: 11px;
+    }
+
+    .search-errors ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    /* POSTS SECTION */
     .posts-section {
         scroll-margin-top: 30px;
     }
@@ -287,28 +400,23 @@
         margin-bottom: 25px;
     }
 
-    .section-eyebrow {
-        color: var(--gold);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-transform: uppercase;
+    .section-heading .section-eyebrow {
         margin-bottom: 10px;
     }
 
     .section-heading h2 {
+        margin: 0;
+        color: var(--navy);
         font-size: 27px;
         font-weight: 800;
-        color: var(--navy);
         letter-spacing: -.5px;
-        margin: 0;
     }
 
     .post-count {
-        color: #9299a2;
-        background: #eeede8;
         padding: 8px 13px;
         border-radius: 30px;
+        background: #eeede8;
+        color: #9299a2;
         font-size: 11px;
         white-space: nowrap;
     }
@@ -324,16 +432,16 @@
         flex-direction: column;
         min-width: 0;
         padding: 24px;
-        background: #fff;
         border: 1px solid #eeede8;
         border-radius: 17px;
+        background: #fff;
         transition: .25s ease;
     }
 
     .post-card:hover {
         transform: translateY(-4px);
         border-color: #dfd1b3;
-        box-shadow: 0 12px 30px rgba(25,43,64,.055);
+        box-shadow: 0 12px 30px rgba(25, 43, 64, .055);
     }
 
     .post-author {
@@ -344,15 +452,15 @@
     }
 
     .author-avatar {
-        flex-shrink: 0;
-        width: 41px;
-        height: 41px;
         display: flex;
+        flex-shrink: 0;
         align-items: center;
         justify-content: center;
-        color: #9c8357;
-        background: #f4efe5;
+        width: 41px;
+        height: 41px;
         border-radius: 50%;
+        background: #f4efe5;
+        color: #9c8357;
         font-size: 17px;
     }
 
@@ -364,18 +472,18 @@
         display: block;
         max-width: 230px;
         overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         color: #344153;
         font-size: 12px;
         font-weight: 750;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .author-info span {
         display: block;
+        margin-top: 4px;
         color: #9aa1a9;
         font-size: 10px;
-        margin-top: 4px;
     }
 
     .post-date {
@@ -386,12 +494,12 @@
     }
 
     .post-content {
+        margin-bottom: 22px;
+        overflow-wrap: anywhere;
         color: #586372;
         font-size: 13px;
         line-height: 2;
-        overflow-wrap: anywhere;
         white-space: pre-wrap;
-        margin-bottom: 22px;
     }
 
     .post-footer {
@@ -413,41 +521,41 @@
     }
 
     /* EMPTY STATE */
-
     .empty-posts {
-        text-align: center;
+        grid-column: 1 / -1;
         padding: 65px 20px;
-        background: #fff;
         border: 1px dashed #dedbd2;
         border-radius: 18px;
+        background: #fff;
+        text-align: center;
     }
 
     .empty-posts i {
-        font-size: 36px;
-        color: #b59c70;
+        display: block;
         margin-bottom: 17px;
+        color: #b59c70;
+        font-size: 36px;
     }
 
     .empty-posts h4 {
+        margin-bottom: 9px;
+        color: var(--navy);
         font-size: 17px;
         font-weight: 750;
-        color: var(--navy);
-        margin-bottom: 9px;
     }
 
     .empty-posts p {
-        font-size: 12px;
-        color: #959ca5;
         margin: 0;
+        color: #959ca5;
+        font-size: 12px;
     }
 
     /* RESPONSIVE */
-
     @media (max-width: 768px) {
         .hero-panel {
             grid-template-columns: 1fr;
-            padding: 35px 27px;
             gap: 20px;
+            padding: 35px 27px;
         }
 
         .hero-content h1 {
@@ -461,7 +569,7 @@
         .feature-strip {
             grid-template-columns: 1fr;
             gap: 11px;
-            margin-bottom: 48px;
+            margin-bottom: 45px;
         }
 
         .posts-grid {
@@ -479,8 +587,8 @@
         }
 
         .hero-panel {
-            border-radius: 19px;
             padding: 30px 21px;
+            border-radius: 19px;
         }
 
         .hero-content h1 {
@@ -495,6 +603,19 @@
             padding: 22px;
         }
 
+        .search-panel {
+            padding: 23px 17px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+
+        .search-field,
+        .search-button {
+            width: 100%;
+        }
+
         .section-heading h2 {
             font-size: 21px;
         }
@@ -505,20 +626,13 @@
     }
 </style>
 
-
 <div class="social-home">
-
     <div class="social-container">
 
         <!-- HERO SECTION -->
-
         <section class="hero-panel">
-
             <div class="hero-content">
-
-                <div class="hero-label">
-                    YOUR SOCIAL SPACE
-                </div>
+                <div class="hero-label">YOUR SOCIAL SPACE</div>
 
                 <h1>
                     Every idea deserves
@@ -539,25 +653,18 @@
                     <i class="bi bi-stars"></i>
                     Share ideas. Express yourself. Be part of the conversation.
                 </div>
-
             </div>
 
-
             <!-- Decorative Visual -->
-
             <div class="hero-art">
-
                 <div class="art-card">
-
                     <div class="art-top">
                         <span>THE SOCIAL SPACE</span>
                         <span class="art-status">OPEN COMMUNITY</span>
                     </div>
 
                     <div class="art-number">01</div>
-
                     <h3>Ideas bring us together.</h3>
-
                     <p>
                         A thought can start a conversation.
                         A conversation can inspire a new perspective.
@@ -565,92 +672,100 @@
 
                     <div class="art-bottom">
                         <span>SHARE YOUR THOUGHTS</span>
-
                         <div class="art-icons">
                             <i class="bi bi-heart"></i>
                             <i class="bi bi-chat-dots"></i>
                             <i class="bi bi-send"></i>
                         </div>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- FEATURES -->
-
         <section class="feature-strip">
-
             <div class="feature-item">
                 <div class="feature-icon">
                     <i class="bi bi-pencil-square"></i>
                 </div>
-
                 <div>
                     <h6>Share your ideas</h6>
                     <p>Express what is on your mind.</p>
                 </div>
             </div>
 
-
             <div class="feature-item">
                 <div class="feature-icon">
                     <i class="bi bi-heart"></i>
                 </div>
-
                 <div>
                     <h6>Show appreciation</h6>
                     <p>React to ideas you enjoy.</p>
                 </div>
             </div>
 
-
             <div class="feature-item">
                 <div class="feature-icon">
                     <i class="bi bi-chat-square-text"></i>
                 </div>
-
                 <div>
                     <h6>Start conversations</h6>
                     <p>Comment and reply to others.</p>
                 </div>
             </div>
-
         </section>
 
+        <!-- SEARCH SECTION -->
+        <section class="search-section" aria-labelledby="search-title">
+            <div class="search-panel">
+                <div class="search-heading">
+                    <div class="section-eyebrow">DISCOVER CONTENT</div>
+                    <h3 id="search-title">Find something interesting</h3>
+                    <p>Search through posts and conversations.</p>
+                </div>
 
-        <!-- POSTS SECTION -->
+                <form action="{% url 'core:home' %}" method="get" class="search-form">
+                    <div class="search-field">
+                        {{ form }}
 
-        <section class="posts-section" id="latest-posts">
+                        {% if form.errors %}
+                            <div class="search-errors">
+                                {{ form.errors }}
+                            </div>
+                        {% endif %}
 
-            <div class="section-heading">
-
-                <div>
-                    <div class="section-eyebrow">
-                        THE COMMUNITY
+                        {% if form.non_field_errors %}
+                            <div class="search-errors">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
                     </div>
 
+                    <button type="submit" class="search-button">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- POSTS SECTION -->
+        <section class="posts-section" id="latest-posts">
+            <div class="section-heading">
+                <div>
+                    <div class="section-eyebrow">THE COMMUNITY</div>
                     <h2>Latest conversations</h2>
                 </div>
 
                 <span class="post-count">
                     {{ posts|length }} Posts
                 </span>
-
             </div>
 
-
-            {% for post in posts %}
-
-                <div class="posts-grid" style="display: contents;">
-
+            <div class="posts-grid">
+                {% for post in posts %}
                     <article class="post-card">
-
                         <div class="post-author">
-
                             <div class="author-avatar">
                                 <i class="bi bi-person"></i>
                             </div>
@@ -659,60 +774,42 @@
                                 <strong>
                                     {{ post.user.email|default:post.user }}
                                 </strong>
-
                                 <span>Community member</span>
                             </div>
 
                             <div class="post-date">
                                 {{ post.updated_at|date:"d M Y" }}
                             </div>
-
                         </div>
-
 
                         <div class="post-content">
                             {{ post.body|truncatewords:32 }}
                         </div>
 
-
                         <div class="post-footer">
-
                             <span>
                                 <i class="bi bi-chat-dots"></i>
                                 Community post
                             </span>
-
                             <span>
                                 <i class="bi bi-arrow-up-right"></i>
                                 Shared idea
                             </span>
-
                         </div>
-
                     </article>
-
-                </div>
-
-            {% empty %}
-
-                <div class="empty-posts">
-
-                    <i class="bi bi-chat-square-heart"></i>
-
-                    <h4>No conversations yet</h4>
-
-                    <p>
-                        This is where your community's stories and ideas will appear.
-                    </p>
-
-                </div>
-
-            {% endfor %}
-
+                {% empty %}
+                    <div class="empty-posts">
+                        <i class="bi bi-chat-square-heart"></i>
+                        <h4>No conversations found</h4>
+                        <p>
+                            No posts match your search, or your community has not shared anything yet.
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
 
     </div>
-
 </div>
 
 {% endblock %}

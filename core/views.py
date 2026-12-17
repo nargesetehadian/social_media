@@ -9,10 +9,18 @@ from django.utils.text import slugify
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.contrib.auth.decorators import login_required
-def home(request):
-    posts= Post.objects.all()
-    return render(request , 'core/index.html' , {'posts':posts})
+from .forms import Search
 
+
+class home(View):
+    form_instance= Search
+    def get(self , request):
+        form= self.form_instance()
+        posts= Post.objects.all()
+        if request.GET.get('search'):
+            posts= posts.filter(body__contains=request.GET['search'])
+        return render(request , 'core/index.html' , {'posts':posts , 'form':form})
+    
 class PostDetails(View):
 
     def setup(self, request, *args, **kwargs):
