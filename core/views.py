@@ -2,7 +2,7 @@ from django.shortcuts import render , redirect , get_object_or_404
 from django.http import HttpResponse 
 from.models import Post
 from django.views import View 
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView , RedirectView
 from .models import Post , Comment , Vote
 from django.contrib import messages
 from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm , CommentReply
@@ -149,3 +149,8 @@ class AboutUs(TemplateView):
         context= super().get_context_data(**kwargs)
         context['user']= self.request.user.username
         return context
+
+class ContactUs(RedirectView):
+    pattern_name= "core:about_us"
+    query_string= False
+    
