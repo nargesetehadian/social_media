@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -6,36 +5,16 @@
 <style>
     .register-page {
         min-height: 85vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 45px 18px;
         background: #f7f7f4;
     }
 
-    .register-container {
-        display: grid;
-        grid-template-columns: .9fr 1.1fr;
-        width: 100%;
-        max-width: 930px;
-        background: #fff;
-        border: 1px solid #eeece5;
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow: 0 15px 50px rgba(27, 38, 49, .06);
-    }
-
     /* INTRO PANEL */
-
     .register-intro {
         position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
         overflow: hidden;
-        padding: 42px 35px;
         background: linear-gradient(145deg, #192b40, #2b4058);
         color: #fff;
+        min-height: 550px;
     }
 
     .register-intro::before,
@@ -44,6 +23,7 @@
         position: absolute;
         border: 1px solid rgba(255,255,255,.07);
         border-radius: 50%;
+        pointer-events: none;
     }
 
     .register-intro::before {
@@ -60,17 +40,14 @@
         left: -100px;
     }
 
-    .register-brand,
     .register-intro-content,
+    .register-brand,
     .register-intro-footer {
         position: relative;
         z-index: 1;
     }
 
     .register-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
         color: #d5bd90;
         font-size: 12px;
         font-weight: 800;
@@ -81,24 +58,18 @@
         font-size: 21px;
     }
 
-    .register-intro-content {
-        margin: 55px 0;
-    }
-
     .register-eyebrow {
         color: #c9ad79;
         font-size: 10px;
         font-weight: 750;
         letter-spacing: 2px;
-        margin-bottom: 18px;
     }
 
     .register-intro-content h2 {
         font-size: 36px;
-        line-height: 1.35;
+        line-height: 1.5;
         font-weight: 800;
         color: #fff;
-        margin-bottom: 20px;
     }
 
     .register-intro-content h2 span {
@@ -110,13 +81,9 @@
         color: #c0cbd6;
         font-size: 12px;
         line-height: 2.1;
-        margin: 0;
     }
 
     .register-intro-footer {
-        display: flex;
-        align-items: center;
-        gap: 9px;
         color: #aebac7;
         font-size: 11px;
     }
@@ -126,34 +93,19 @@
     }
 
     /* FORM SECTION */
-
-    .register-form-section {
-        padding: 43px 45px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .register-heading {
-        margin-bottom: 28px;
-    }
-
     .register-heading h3 {
         color: #202c3a;
         font-size: 26px;
         font-weight: 800;
-        margin-bottom: 10px;
     }
 
     .register-heading p {
         color: #9299a3;
         font-size: 12px;
         line-height: 1.8;
-        margin: 0;
     }
 
     /* DJANGO FORM */
-
     .register-form p {
         margin-bottom: 19px;
     }
@@ -167,24 +119,26 @@
     }
 
     .register-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-    .register-form select {
+    .register-form select,
+    .register-form textarea {
         display: block;
         width: 100%;
-        padding: 13px 15px;
+        padding: 12px 15px;
         border: 1px solid #e8e8e3;
         border-radius: 10px;
         background: #fafaf9;
         color: #293443;
         font-size: 13px;
-        outline: none;
         transition: .25s ease;
     }
 
     .register-form input:focus,
-    .register-form select:focus {
+    .register-form select:focus,
+    .register-form textarea:focus {
         background: #fff;
         border-color: #b49a67;
         box-shadow: 0 0 0 3px rgba(180, 154, 103, .10);
+        outline: none;
     }
 
     .register-form input[type="checkbox"],
@@ -217,22 +171,12 @@
     }
 
     /* BUTTON */
-
     .register-submit {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        padding: 13px;
-        margin-top: 25px;
-        border: 1px solid #253447;
-        border-radius: 10px;
         background: #253447;
+        border: 1px solid #253447;
         color: #fff;
         font-size: 13px;
         font-weight: 750;
-        cursor: pointer;
         transition: .25s ease;
     }
 
@@ -245,13 +189,8 @@
     }
 
     .register-security {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 7px;
         color: #a0a5ad;
         font-size: 10px;
-        margin-top: 23px;
     }
 
     .register-security i {
@@ -259,29 +198,13 @@
     }
 
     /* RESPONSIVE */
-
-    @media (max-width: 700px) {
-        .register-page {
-            padding: 25px 14px;
-        }
-
-        .register-container {
-            grid-template-columns: 1fr;
-            max-width: 490px;
-        }
-
+    @media (max-width: 767.98px) {
         .register-intro {
-            min-height: 190px;
-            padding: 25px;
-        }
-
-        .register-intro-content {
-            margin: 25px 0;
+            min-height: 230px;
         }
 
         .register-intro-content h2 {
             font-size: 26px;
-            margin-bottom: 10px;
         }
 
         .register-intro-content p {
@@ -289,98 +212,118 @@
         }
 
         .register-intro-footer {
-            display: none;
-        }
-
-        .register-form-section {
-            padding: 32px 25px;
+            display: none !important;
         }
 
         .register-heading h3 {
             font-size: 23px;
         }
     }
-
-    @media (max-width: 380px) {
-        .register-form-section {
-            padding: 27px 19px;
-        }
-    }
 </style>
 
 
-<div class="register-page">
+<div class="register-page d-flex align-items-center justify-content-center py-4 px-2">
 
-    <div class="register-container">
+    <div class="container">
 
-        <!-- INTRO PANEL -->
+        <div class="row justify-content-center">
 
-        <div class="register-intro">
+            <div class="col-12 col-lg-10">
 
-            <div class="register-brand">
-                <i class="bi bi-layers"></i>
-                SOCIAL SPACE
-            </div>
+                <div class="card border-0 rounded-4 shadow-lg overflow-hidden">
 
-            <div class="register-intro-content">
+                    <div class="row g-0">
 
-                <div class="register-eyebrow">
-                    JOIN OUR COMMUNITY
+                        <!-- INTRO PANEL -->
+
+                        <div class="col-12 col-md-5">
+
+                            <div class="register-intro d-flex flex-column justify-content-between p-4 p-lg-5">
+
+                                <div class="register-brand d-flex align-items-center gap-2">
+                                    <i class="bi bi-layers"></i>
+                                    SOCIAL SPACE
+                                </div>
+
+                                <div class="register-intro-content my-4">
+
+                                    <div class="register-eyebrow mb-3">
+                                        JOIN OUR COMMUNITY
+                                    </div>
+
+                                    <h2 class="mb-3">
+                                        Your story<br>
+                                        starts <span>here.</span>
+                                    </h2>
+
+                                    <p class="mb-0">
+                                        Create your account and become part of a community
+                                        where ideas are shared, voices are heard and
+                                        conversations matter.
+                                    </p>
+
+                                </div>
+
+                                <div class="register-intro-footer d-flex align-items-center gap-2">
+                                    <i class="bi bi-stars"></i>
+                                    A new perspective begins with you.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REGISTER FORM -->
+
+                        <div class="col-12 col-md-7">
+
+                            <div class="p-4 p-lg-5 d-flex flex-column justify-content-center h-100">
+
+                                <div class="register-heading mb-4">
+
+                                    <h3 class="mb-2">
+                                        Create Account
+                                    </h3>
+
+                                    <p class="mb-0">
+                                        Fill in your details to get started with Social Space.
+                                    </p>
+
+                                </div>
+
+
+                                <form action="" method="post" class="register-form">
+
+                                    {% csrf_token %}
+
+                                    {{ form.as_p }}
+
+                                    <button type="submit"
+                                            class="register-submit btn w-100 d-flex align-items-center justify-content-center gap-2 rounded-3 py-3 mt-4">
+
+                                        Create Account
+
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                                <div class="register-security d-flex align-items-center justify-content-center gap-2 mt-4">
+                                    <i class="bi bi-shield-lock"></i>
+                                    Your information is kept private and secure.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <h2>
-                    Your story<br>
-                    starts <span>here.</span>
-                </h2>
-
-                <p>
-                    Create your account and become part of a community
-                    where ideas are shared, voices are heard and
-                    conversations matter.
-                </p>
-
-            </div>
-
-            <div class="register-intro-footer">
-                <i class="bi bi-stars"></i>
-                A new perspective begins with you.
-            </div>
-
-        </div>
-
-
-        <!-- REGISTER FORM -->
-
-        <div class="register-form-section">
-
-            <div class="register-heading">
-
-                <h3>Create Account</h3>
-
-                <p>
-                    Fill in your details to get started with Social Space.
-                </p>
-
-            </div>
-
-
-            <form action="" method="post" class="register-form">
-
-                {% csrf_token %}
-
-                {{ form.as_p }}
-
-                <button type="submit" class="register-submit">
-                    Create Account
-                    <i class="bi bi-arrow-right"></i>
-                </button>
-
-            </form>
-
-
-            <div class="register-security">
-                <i class="bi bi-shield-lock"></i>
-                Your information is kept private and secure.
             </div>
 
         </div>

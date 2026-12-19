@@ -1,6 +1,6 @@
 from django.shortcuts import render , redirect
 from django.views import View
-from .forms import UserRegisterForm , UserLoginForm
+from .forms import UserRegisterForm , UserLoginForm , EditProfileForm
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate , login , logout
@@ -96,3 +96,32 @@ class UnfollowUser(View):
             messages.success(request , f"you unfollow {self.user}" , "success")
         else:
             messages.error(request , f"you did not followed {self.user}")
+
+
+class EditProfile(LoginRequiredMixin , View):
+    edit_form=EditProfileForm
+
+    def setup(self, request, *args, **kwargs):
+        self.next= request.GET.get("next")
+        return super().setup(request, *args, **kwargs)
+    
+    def get(self ,request):
+        form= self.edit_form(instance= request.user.Uprofile , initial={'email':request.user.email})
+        return render(request , 'user/edit_profile.html' , {'form':form})
+    
+    def post(self , request):
+        form= self.edit_form(request.POST , instance= request.user.Uprofile)
+        if form.is_valid():
+            form.save()
+            request.user.email= form.cleaned_data['email']
+
+            request.user.save()
+            messages.success(request , "your profile update successfully" , "success")
+        else:
+            messages.error(request , "invalid" , "error")
+
+        if self.next:
+            return redirect(self.next)
+        
+        return redirect ("user:user_profile" , request.user.id)
+

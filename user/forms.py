@@ -37,7 +37,7 @@ class UserLoginForm(forms.Form):
     username= forms.CharField()
     password= forms.CharField()
 
-class EditProfile(forms.ModelForm):
+class EditProfileForm(forms.ModelForm):
     email= forms.EmailField()
     class Meta:
         model= Profile
