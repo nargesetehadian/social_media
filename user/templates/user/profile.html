@@ -1,453 +1,196 @@
-
+```html
 {% extends 'base.html' %}
 
 {% block content %}
 
 <style>
-    .profile-page {
-        min-height: 85vh;
-        background: #f7f7f4;
-        padding: 45px 18px 70px;
-    }
-
-    .profile-container {
-        max-width: 950px;
-        margin: auto;
-    }
-
-    /* PROFILE HEADER */
-
-    .profile-header {
-        background: #fff;
-        border: 1px solid #eeece5;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 10px 35px rgba(27,38,49,.04);
-        margin-bottom: 38px;
-    }
-
     .profile-cover {
-        height: 155px;
+        height: 150px;
         background: linear-gradient(120deg, #192b40, #344c65);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .profile-cover::before,
-    .profile-cover::after {
-        content: "";
-        position: absolute;
-        border: 1px solid rgba(255,255,255,.09);
-        border-radius: 50%;
-    }
-
-    .profile-cover::before {
-        width: 280px;
-        height: 280px;
-        right: 12%;
-        top: -190px;
-    }
-
-    .profile-cover::after {
-        width: 220px;
-        height: 220px;
-        right: 25%;
-        bottom: -180px;
-    }
-
-    .profile-info {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 0 35px 28px;
-        margin-top: -43px;
-        position: relative;
-    }
-
-    .profile-identity {
-        display: flex;
-        align-items: flex-end;
-        gap: 19px;
-        min-width: 0;
     }
 
     .profile-avatar {
-        width: 92px;
-        height: 92px;
-        flex-shrink: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 24px;
-        border: 5px solid #fff;
+        width: 90px;
+        height: 90px;
         background: #f2ecdf;
         color: #a68a51;
-        font-size: 34px;
-        font-weight: 800;
-        box-shadow: 0 5px 15px rgba(0,0,0,.07);
+        border: 5px solid white;
+        font-size: 32px;
+        margin-top: -40px;
     }
 
-    .profile-name {
-        padding-bottom: 8px;
-        min-width: 0;
-    }
-
-    .profile-name h2 {
-        font-size: 22px;
-        font-weight: 800;
-        color: #202c3a;
-        margin: 0 0 7px;
-        overflow-wrap: anywhere;
-    }
-
-    .profile-name p {
-        font-size: 12px;
-        color: #9299a3;
-        margin: 0;
-    }
-
-    .profile-actions {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .follow-btn,
-    .unfollow-btn {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 20px;
-        border-radius: 10px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: .25s ease;
-    }
-
-    .follow-btn {
-        color: #fff;
-        background: #253447;
-        border: 1px solid #253447;
-    }
-
-    .follow-btn:hover {
-        color: #fff;
-        background: #a68a51;
-        border-color: #a68a51;
-        transform: translateY(-2px);
-    }
-
-    .unfollow-btn {
-        color: #a65d60;
-        background: #fff;
-        border: 1px solid #eddddd;
-    }
-
-    .unfollow-btn:hover {
-        background: #f9eded;
-    }
-
-    /* POSTS HEADER */
-
-    .posts-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        margin-bottom: 22px;
-    }
-
-    .posts-heading h3 {
-        color: #202c3a;
-        font-size: 21px;
-        font-weight: 800;
-        margin: 0;
-    }
-
-    .posts-heading span {
-        background: #eeeae0;
-        color: #91794e;
-        border-radius: 30px;
-        padding: 7px 13px;
-        font-size: 11px;
-    }
-
-    /* POST CARD */
-
-    .profile-post {
-        background: #fff;
+    .profile-card, .post-card {
         border: 1px solid #eeece5;
         border-radius: 16px;
-        padding: 24px;
-        margin-bottom: 17px;
-        transition: .25s ease;
+        transition: .25s;
     }
 
-    .profile-post:hover {
+    .profile-card:hover, .post-card:hover {
+        box-shadow: 0 10px 28px rgba(27,38,49,.06);
+    }
+
+    .post-card:hover {
         transform: translateY(-3px);
-        border-color: #dfd1b3;
-        box-shadow: 0 10px 28px rgba(27,38,49,.045);
-    }
-
-    .post-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 17px;
-    }
-
-    .post-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #a68a51;
-        font-size: 11px;
-        font-weight: 700;
-    }
-
-    .post-date {
-        color: #a2a8b0;
-        font-size: 11px;
     }
 
     .post-body {
-        color: #505b6a;
-        font-size: 14px;
-        line-height: 2;
-        overflow-wrap: anywhere;
         white-space: pre-wrap;
-        margin: 0;
+        overflow-wrap: anywhere;
+        line-height: 2;
     }
 
-    .post-divider {
-        height: 1px;
-        background: #f0efeb;
-        margin: 18px 0 0;
+    .text-gold {
+        color: #a68a51;
     }
 
-    /* EMPTY STATE */
-
-    .empty-posts {
-        text-align: center;
-        background: #fff;
-        border: 1px dashed #dedbd2;
-        border-radius: 17px;
-        padding: 55px 20px;
+    .btn-follow {
+        background: #253447;
+        color: white;
+        border: 1px solid #253447;
     }
 
-    .empty-posts i {
-        color: #b49a67;
-        font-size: 35px;
-        margin-bottom: 15px;
+    .btn-follow:hover {
+        background: #a68a51;
+        border-color: #a68a51;
+        color: white;
     }
 
-    .empty-posts h5 {
-        color: #253447;
-        font-size: 16px;
-        font-weight: 750;
-        margin-bottom: 8px;
+    .btn-unfollow {
+        color: #a65d60;
+        border: 1px solid #eddddd;
     }
 
-    .empty-posts p {
-        color: #9299a3;
-        font-size: 12px;
-        margin: 0;
-    }
-
-    @media(max-width: 600px) {
-        .profile-page {
-            padding: 25px 13px 50px;
-        }
-
-        .profile-cover {
-            height: 120px;
-        }
-
-        .profile-info {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 0 20px 22px;
-            gap: 20px;
-        }
-
-        .profile-identity {
-            align-items: flex-end;
-            gap: 12px;
-        }
-
-        .profile-avatar {
-            width: 75px;
-            height: 75px;
-            border-radius: 19px;
-            font-size: 27px;
-        }
-
-        .profile-name h2 {
-            font-size: 18px;
-        }
-
-        .profile-actions {
-            width: 100%;
-        }
-
-        .profile-actions button {
-            flex: 1;
-        }
-
-        .profile-post {
-            padding: 19px;
-        }
-
-        .posts-heading h3 {
-            font-size: 18px;
-        }
+    .btn-unfollow:hover {
+        background: #f9eded;
+        color: #a65d60;
     }
 </style>
 
+<div class="container py-5" style="min-height:85vh; max-width:950px;">
 
-<div class="profile-page">
+    <!-- PROFILE HEADER -->
 
-    <div class="profile-container">
+    <section class="profile-card bg-white overflow-hidden mb-4">
 
-        <!-- PROFILE HEADER -->
+        <div class="profile-cover"></div>
 
-        <section class="profile-header">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 p-4">
 
-            <div class="profile-cover"></div>
+            <div class="d-flex align-items-end gap-3">
 
-            <div class="profile-info">
-
-                <div class="profile-identity">
-
-                    <div class="profile-avatar">
-                        {{ user.username|first|upper }}
-                    </div>
-
-                    <div class="profile-name">
-
-                        <h2>{{ user.username }}</h2>
-
-                        <p>
-                            <i class="bi bi-person-check me-1"></i>
-                            Community Member
-                        </p>
-
-                    </div>
-
+                <div class="profile-avatar rounded-4 shadow-sm d-flex align-items-center justify-content-center fw-bold flex-shrink-0">
+                    {{ user.username|first|upper }}
                 </div>
 
+                <div class="pb-2">
+                    <h4 class="fw-bold mb-2 text-dark">
+                        {{ user.username }}
+                    </h4>
 
-                <!-- FOLLOW / UNFOLLOW -->
+                    <small class="text-secondary">
+                        <i class="bi bi-person-check me-1"></i>
+                        Community Member
+                    </small>
+                </div>
 
-                {% if request.user.is_authenticated and request.user.pk != user.pk %}
+            </div>
 
-                    <div class="profile-actions">
+            <!-- FOLLOW / UNFOLLOW -->
 
-                        {% if is_following %}
+            {% if request.user.is_authenticated and request.user.pk != user.pk %}
 
-                            <form action="{% url 'user:unfollow' user.id %}"
-                                  method="post">
+                {% if is_following %}
 
-                                {% csrf_token %}
+                    <form action="{% url 'user:unfollow' user.id %}" method="post">
+                        {% csrf_token %}
 
-                                <button type="submit" class="unfollow-btn">
-                                    <i class="bi bi-person-dash"></i>
-                                    Unfollow
-                                </button>
+                        <button class="btn btn-unfollow rounded-3 px-4 py-2 fw-semibold w-100" type="submit">
+                            <i class="bi bi-person-dash me-1"></i>
+                            Unfollow
+                        </button>
+                    </form>
 
-                            </form>
+                {% else %}
 
-                        {% else %}
+                    <form action="{% url 'user:follow' user.id %}" method="post">
+                        {% csrf_token %}
 
-                            <form action="{% url 'user:follow' user.id %}"
-                                  method="post">
-
-                                {% csrf_token %}
-
-                                <button type="submit" class="follow-btn">
-                                    <i class="bi bi-person-plus"></i>
-                                    Follow
-                                </button>
-
-                            </form>
-
-                        {% endif %}
-
-                    </div>
+                        <button class="btn btn-follow rounded-3 px-4 py-2 fw-semibold w-100" type="submit">
+                            <i class="bi bi-person-plus me-1"></i>
+                            Follow
+                        </button>
+                    </form>
 
                 {% endif %}
 
-            </div>
+            {% endif %}
 
-        </section>
+        </div>
 
+    </section>
 
-        <!-- USER POSTS -->
+    <!-- USER POSTS -->
 
-        <section>
+    <section>
 
-            <div class="posts-heading">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
 
-                <h3>
-                    <i class="bi bi-grid me-2" style="color:#b49a67"></i>
-                    Published Posts
-                </h3>
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-grid me-2 text-gold"></i>
+                Published Posts
+            </h5>
 
-                <span>
-                    {{ posts|length }} Posts
-                </span>
+            <span class="badge rounded-pill px-3 py-2"
+                  style="background:#eeeae0; color:#91794e;">
+                {{ posts|length }} Posts
+            </span>
 
-            </div>
+        </div>
 
+        {% for post in posts %}
 
-            {% for post in posts %}
+            <article class="post-card bg-white p-4 mb-3">
 
-                <article class="profile-post">
+                <div class="d-flex justify-content-between align-items-center mb-3">
 
-                    <div class="post-top">
+                    <span class="text-gold fw-semibold small">
+                        <i class="bi bi-journal-text me-1"></i>
+                        POST
+                    </span>
 
-                        <div class="post-label">
-                            <i class="bi bi-journal-text"></i>
-                            POST
-                        </div>
-
-                        <div class="post-date">
-                            {{ post.updated_at|date:"d M Y" }}
-                        </div>
-
-                    </div>
-
-
-                    <p class="post-body">
-                        {{ post.body }}
-                    </p>
-
-                    <div class="post-divider"></div>
-
-                </article>
-
-            {% empty %}
-
-                <div class="empty-posts">
-
-                    <i class="bi bi-journal-plus d-block"></i>
-
-                    <h5>No posts published yet</h5>
-
-                    <p>
-                        This user hasn't shared any thoughts with the community yet.
-                    </p>
+                    <small class="text-secondary">
+                        {{ post.updated_at|date:"d M Y" }}
+                    </small>
 
                 </div>
 
-            {% endfor %}
+                <p class="post-body text-secondary small mb-0">
+                    {{ post.body }}
+                </p>
 
-        </section>
+                <hr class="mt-4 mb-0 opacity-25">
 
-    </div>
+            </article>
+
+        {% empty %}
+
+            <div class="bg-white border border-2 border-dashed rounded-4 text-center p-5">
+
+                <i class="bi bi-journal-plus text-gold fs-1 d-block mb-3"></i>
+
+                <h6 class="fw-bold text-dark">
+                    No posts published yet
+                </h6>
+
+                <p class="text-secondary small mb-0">
+                    This user hasn't shared any thoughts with the community yet.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
 
 </div>
 

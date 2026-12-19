@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate , login , logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from core.models import Post
-from . models import relation
+from . models import relation , Profile
 # Create your views here.
 class RegisterUser(View) :
     template_name= 'user/user.html'
@@ -25,7 +25,9 @@ class RegisterUser(View) :
         form= self.form_name(request.POST)
         if form.is_valid():
             cd= form.cleaned_data
-            User.objects.create_user(cd["username"] , cd["password"] , cd['email'])
+            user= User.objects.create_user(cd["username"] , cd["password"] , cd['email'])
+            profile= 
+
             messages.success(request , " your registered! " , "success")
             return redirect("core:home")
         return render(request , self.template_name , {'form':form})
