@@ -1,7 +1,8 @@
 from django.shortcuts import render , redirect , get_object_or_404 
 from django.http import HttpResponse 
 from.models import Post
-from django.views import View
+from django.views import View 
+from django.views.generic import TemplateView
 from .models import Post , Comment , Vote
 from django.contrib import messages
 from . forms import PostUpdateform ,  CreatePostForm , CommentCreateForm , CommentReply
@@ -140,3 +141,11 @@ class PostLike(View):
             messages.error(request , "you like this post successfully")
         return redirect("core:post_details" , post.id , post.slug)
 
+
+class AboutUs(TemplateView):
+    template_name= "core/about.html"
+
+    def get_context_data(self, **kwargs):
+        context= super().get_context_data(**kwargs)
+        context['user']= self.request.user.username
+        return context
