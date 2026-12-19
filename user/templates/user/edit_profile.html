@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-9 col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+                <div class="card-header bg-dark text-white border-0 p-4">
+                    <h5 class="fw-bold mb-2">Edit Profile</h5>
+                    <p class="text-white-50 small mb-0">
+                        Update your personal information.
+                    </p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="post" class="edit-form">
+
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button type="submit"
+                                class="btn btn-dark w-100 rounded-3 py-2 fw-semibold mt-3">
+                            Save Changes
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <p class="text-center text-muted small mt-4">
+                <i class="bi bi-shield-lock me-1"></i>
+                Your information is private and secure.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    .edit-form p {
+        margin-bottom: 20px;
+    }
+
+    .edit-form label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #293443;
+        margin-bottom: 8px;
+    }
+
+    .edit-form input:not([type="checkbox"]):not([type="hidden"]),
+    .edit-form select,
+    .edit-form textarea {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #e8e8e3;
+        border-radius: 9px;
+        background: #fafaf9;
+        font-size: 13px;
+    }
+
+    .edit-form input:focus,
+    .edit-form select:focus,
+    .edit-form textarea:focus {
+        outline: none;
+        border-color: #b49a67;
+        box-shadow: 0 0 0 3px rgba(180, 154, 103, .12);
+    }
+
+    .edit-form .errorlist {
+        color: #dc3545;
+        font-size: 12px;
+        list-style: none;
+        padding: 0;
+    }
+
+    .edit-form ul {
+        font-size: 11px;
+        color: #9299a3;
+    }
+</style>
+
+{% endblock %}
